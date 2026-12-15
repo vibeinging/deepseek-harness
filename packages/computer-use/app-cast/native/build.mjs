@@ -48,6 +48,10 @@ function buildWindows() {
   const output = resolve(bin, 'dsh-app-cast-helper.exe')
   run('cl', [
     '/nologo', '/std:c++17', '/EHsc', '/MD', '/O2', '/utf-8', '/D_WIN32_WINNT=0x0A00',
+    // DSH Desktop fork: GitHub 托管 windows-2025 的 MSVC 14.52 对 <experimental/coroutine>
+    // 直接触发 STL1011 静态断言（上游自托管 runner 是旧工具集不受影响）。SDK 头在 C++17
+    // 下仍走实验协程路径，按微软文档以该宏静默弃用错误，语义不变。
+    '/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS',
     '/I' + dirname(resolve(sdkRoot, sdk.header)), resolve(root, 'windows/Main.cpp'),
     '/Fo' + resolve(scratch, 'Main.obj'), '/Fe' + output, library,
     '/link', 'windowsapp.lib', 'd3d11.lib', 'd3dcompiler.lib', 'dxgi.lib', 'user32.lib', 'advapi32.lib', 'bcrypt.lib',
