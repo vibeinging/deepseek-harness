@@ -27,10 +27,11 @@ async function prepareElectron({ platform, arch }: DesktopTarget): Promise<strin
     () => downloadArtifact({ version, platform, arch, artifactName: 'electron', cacheRoot: BUILD_PATHS.downloads }))
   rmSync(BUILD_PATHS.electron, { recursive: true, force: true })
   await packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'extract:electron', () => {
-    // DSH Desktop fork: darwin 下改用系统 ditto 解压。extract-zip 的 node 流在目录树创建
-    // 阶段偶发丢失事件循环（unsettled top-level await，同输入同 node 版本时好时坏），
-    // 原生工具不受影响；非 darwin 保持 extract-zip 不变。"--" 后的两个路径是纯操作数。
-    if (process.platform === 'darwin') {
+    // DSH Desktop fork: 宿主与目标均为 darwin 时改用系统 ditto 解压。extract-zip 的 node 流
+    // 在目录树创建阶段偶发丢失事件循环（unsettled top-level await，同输入同 node 版本时好时坏），
+    // 原生工具不受影响；其余组合（含 mac 宿主交叉构建 win/linux 目标）保持 extract-zip，
+    // 避免给 PE 目标引入 macOS 元数据。"--" 后的两个路径是纯操作数。
+    if (process.platform === 'darwin' && platform === 'darwin') {
       execFileSync('ditto', ['-x', '-k', '--', resolve(archive), resolve(BUILD_PATHS.electron)], { stdio: 'pipe' })
       return Promise.resolve()
     }

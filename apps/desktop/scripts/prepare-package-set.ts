@@ -31,7 +31,7 @@ const DSH_PACKAGE = '@deepseek-ai/dsh'
 const ROOT_PACKAGES = [DSH_PACKAGE, DESKTOP_HOST_PACKAGE] as const
 // DSH Desktop fork: 预装生态组合包作为额外 root 进入签名包集；tarball 由 apps/desktop/embedded/ 提供，
 // 清单与 project-manager.ts 的 FORK_PROFILE_BUNDLES 对齐。
-const FORK_ROOT_PACKAGES = [
+export const FORK_ROOT_PACKAGES = [
   'dsh-better-sidebar',
   'dshmarket',
   '@linxin666/dsh-client-ui-task-board',
