@@ -30,6 +30,32 @@ const DSH_PACKAGE = '@deepseek-ai/dsh'
 const CORE_BUILD_PACKAGE = '@deepseek-ai/dsh-subprocess-local'
 const WEB_PROFILE = PROFILE_TEMPLATES.web as ProfileTemplate
 const DESKTOP_BUNDLES = [...WEB_PROFILE.bundles, DESKTOP_HOST_PACKAGE]
+
+// DSH Desktop fork: 预装且默认启用的生态组合包（tarball 随签名包集提供，清单与
+// prepare-package-set.ts 的 FORK_ROOT_PACKAGES 对齐；版本须与 apps/desktop/embedded/ 的
+// tarball 保持同步）。恢复流程（disableAllPlugins）回退官方 DESKTOP_BUNDLES 基线（web+host，
+// 0.3.0 起 host 包进入官方 profile 组合），保证最小可启动形态；dev 模式同样保持官方组合。
+export const FORK_BUNDLE_VERSIONS = {
+  'dsh-better-sidebar': '0.32.1',
+  'dshmarket': '1.73.20',
+  '@linxin666/dsh-client-ui-task-board': '0.4.19',
+  'ds-harness-remote': '0.6.5',
+  'dsh-multimedia-webui-input': '0.1.0',
+  '@vibeinging/dsh-model-inheritance': '0.1.0',
+  '@vibeinging/dsh-desktop-chrome': '0.1.0',
+  '@vibeinging/dsh-desktop-shell': '0.1.4',
+  'dsh-context': '0.85.1',
+} as const
+// 退役的 fork 预装项：每次引导从存量 profile 清单移除，避免残留无法解析的预装项。
+// - worktree 标签页：上游 0.2.2 起原生提供「变更请求与工作树」。
+// - dsh-whale-widget：作者自 2026-10 起停更，未适配 0.2.2，且带"桌面端关闭插件后刷新致无法启动"
+//   的已知缺陷；需要记账的用户可自行从插件市场安装。
+// - session-teams：上游 0.2.2-rc.2 起原生内置 AgentTeam（按会话开启、统一具名子代理），
+//   且 rc.3 插件页不再展示预装 bundle，其唯一 UI 入口消失；peers 钉 0.1.5-rc.1 两代落后。
+const FORK_RETIRED_BUNDLES = ['@vibeinging/dsh-client-ui-worktree', 'dsh-whale-widget', '@vibeinging/dsh-session-teams']
+// 0.2.1 起上游退役了 experimental-schedule-bundle（Web 组合自带 Schedule，profile 加载时自动剔除退役项）。
+const FORK_PROFILE_BUNDLES = Object.keys(FORK_BUNDLE_VERSIONS)
+const PROFILE_BUNDLES: readonly string[] = [...DESKTOP_BUNDLES, ...FORK_PROFILE_BUNDLES]
 const WORKSPACE_SETTINGS = 'nodeLinker: hoisted\nautoInstallPeers: false\n'
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, undefined, 2)}\n`, { mode: 0o600 })
@@ -83,9 +109,11 @@ export class DesktopProjectManager {
   async applyRelease(): Promise<void> {
     await this.withLock(() => {
       // Validation only: an unreadable or mismatched runtime descriptor stops preparation before the Host starts.
-      readDesktopRuntime(this.runtime.dsh)
+      const runtime = readDesktopRuntime(this.runtime.dsh)
       migrateProfileSettings(this.paths.profile)
       createPluginProfile(this.paths.profile)
+      mergeForkProfileBundles(this.paths.profile)
+      seedForkProfileCompatibility(this.paths.profile, runtime.release.version)
       removeLinkProjections(this.paths.profile)
     })
   }
@@ -139,7 +167,7 @@ export function createRuntimeProjectMetadata(projectDir: string, release: Deskto
     private: true,
     version: '0.0.0',
     dependencies: desktopCorePackageOverrides(packageSet),
-    dsh: { profile: { bundles: [...DESKTOP_BUNDLES] } },
+    dsh: { profile: { bundles: [...PROFILE_BUNDLES] } },
   }
   writeJson(join(projectDir, 'package.json'), manifest)
   writeFileSync(
@@ -172,7 +200,7 @@ export function createDevelopmentProjectMetadata(projectDir: string, release: De
 
 /** Initialize the desktop profile and retain its private bundle in existing compositions. */
 export function createPluginProfile(projectDir: string): void {
-  initProfile(projectDir, DESKTOP_BUNDLES)
+  initProfile(projectDir, PROFILE_BUNDLES)
   const manifest = readProfileManifest('dsh', projectDir)
   const bundles = manifest.dsh?.profile?.bundles ?? []
   if (bundles.includes(DESKTOP_HOST_PACKAGE)) return
