@@ -56,6 +56,74 @@ const FORK_RETIRED_BUNDLES = ['@vibeinging/dsh-client-ui-worktree', 'dsh-whale-w
 // 0.2.1 起上游退役了 experimental-schedule-bundle（Web 组合自带 Schedule，profile 加载时自动剔除退役项）。
 const FORK_PROFILE_BUNDLES = Object.keys(FORK_BUNDLE_VERSIONS)
 const PROFILE_BUNDLES: readonly string[] = [...DESKTOP_BUNDLES, ...FORK_PROFILE_BUNDLES]
+
+/**
+ * DSH Desktop fork: 首启播种官方版本兼容豁免（profile 的 compatibility.json）。
+ * 预装生态包的 peer 声明面向较旧的 DSH 线，boot 预检（compatibility-preflight）会拒绝其行；
+ * 豁免等价于用户逐包 `dsh plugin allow-version --accept-risk` 的产品化预授权。
+ * 合并式播种：文件不存在则全量写入；已存在则只补缺失的 fork 豁免键（fork bundle 升版本后
+ * 键名随之变化，一次性播种会让升级安装被兼容预检拒绝）。既有键——包括用户经插件管理器
+ * 手工授权的——原样保留；顶层结构非法则跳过，与官方 setter 的 rewritable 语义一致。
+ * @param projectDir - Desktop profile 目录。
+ * @param runtimeVersion - 精确 DSH 运行时版本（来自 desktop-runtime.json）。
+ */
+function seedForkProfileCompatibility(projectDir: string, runtimeVersion: string): void {
+  const path = join(projectDir, 'compatibility.json')
+  let exemptions: Record<string, string[]> = {}
+  if (existsSync(path)) {
+    try {
+      const value: unknown = JSON.parse(readFileSync(path, 'utf8'))
+      if (value === null || typeof value !== 'object' || Array.isArray(value)) return
+      exemptions = value as Record<string, string[]>
+    } catch {
+      return
+    }
+  }
+  let changed = false
+  for (const [name, version] of Object.entries(FORK_BUNDLE_VERSIONS)) {
+    const key = `${name}@${version}`
+    if (exemptions[key] === undefined) {
+      exemptions[key] = [runtimeVersion]
+      changed = true
+    }
+  }
+  if (changed) writeFileSync(path, `${JSON.stringify(exemptions, undefined, 2)}\n`, { mode: 0o600 })
+}
+
+/**
+ * 向存量 profile 的 bundle 清单增补缺失的 fork bundle 名（合并式，不动既有顺序与第三方条目）。
+ * initProfile 只在清单缺失时整份写入，fork 后续新增预装包（如 dsh-context）若不增补，
+ * 依赖会随运行时工程钉版更新、但激活清单永远不含新包——装了也不加载。
+ * 结构非法（读不出/非对象/无 bundles 数组）则跳过，交由 createPluginProfile 的首建路径兜底。
+ * @param projectDir - Desktop profile 目录。
+ */
+function mergeForkProfileBundles(projectDir: string): void {
+  const path = join(projectDir, 'package.json')
+  let manifest: { dsh?: { profile?: { bundles?: unknown } } }
+  try {
+    const value: unknown = JSON.parse(readFileSync(path, 'utf8'))
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return
+    manifest = value as typeof manifest
+  } catch { return }
+  const bundles = manifest.dsh?.profile?.bundles
+  if (!Array.isArray(bundles)) return
+  const have = new Set(bundles.map(name => (typeof name === 'string' ? name : '')))
+  let changed = false
+  for (const name of FORK_PROFILE_BUNDLES) {
+    if (!have.has(name)) {
+      bundles.push(name)
+      changed = true
+    }
+  }
+  for (const name of FORK_RETIRED_BUNDLES) {
+    const index = bundles.indexOf(name)
+    if (index >= 0) {
+      bundles.splice(index, 1)
+      changed = true
+    }
+  }
+  if (changed) writeFileSync(path, `${JSON.stringify(manifest, undefined, 2)}\n`, { mode: 0o600 })
+}
 const WORKSPACE_SETTINGS = 'nodeLinker: hoisted\nautoInstallPeers: false\n'
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, `${JSON.stringify(value, undefined, 2)}\n`, { mode: 0o600 })
