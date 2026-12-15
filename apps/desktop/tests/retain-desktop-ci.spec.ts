@@ -27,10 +27,10 @@ async function retainedFixture(target: 'win-x64' | 'mac-x64' | 'mac-arm64', qual
   await mkdir(join(config, 'presets'), { recursive: true })
   await writeFile(join(appRoot, 'package.json'), '{"version":"1.0.0"}')
   await writeFile(join(config, 'presets/test.env'), `DSH_DESKTOP_AUTO_UPDATE_ENV=test\nDOWNLOAD_TEST_RELEASE_ID=${'a'.repeat(32)}\n`)
-  const names = debug ? (target === 'win-x64' ? [`deepseek-harness-1.0.0-win-x64-${qualification}.exe`]
-    : [`deepseek-harness-1.0.0-${target}-${qualification}.dmg`, `deepseek-harness-1.0.0-${target}-${qualification}.zip`]) : target === 'win-x64'
-    ? ['deepseek-harness-1.0.0-win-x64.exe', 'deepseek-harness-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'stable.yml']
-    : [`deepseek-harness-1.0.0-${target}.dmg`, `deepseek-harness-1.0.0-${target}.zip`, `deepseek-harness-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'stable-mac.yml']
+  const names = debug ? (target === 'win-x64' ? [`dsh-desktop-1.0.0-win-x64-${qualification}.exe`]
+    : [`dsh-desktop-1.0.0-${target}-${qualification}.dmg`, `dsh-desktop-1.0.0-${target}-${qualification}.zip`]) : target === 'win-x64'
+    ? ['dsh-desktop-1.0.0-win-x64.exe', 'dsh-desktop-1.0.0-win-x64.exe.blockmap', 'win-x64-release.json', 'stable.yml']
+    : [`dsh-desktop-1.0.0-${target}.dmg`, `dsh-desktop-1.0.0-${target}.zip`, `dsh-desktop-1.0.0-${target}.zip.blockmap`, `${target}-release.json`, 'stable-mac.yml']
   await Promise.all(names.map(name => writeFile(join(artifacts, name), `fixture ${name}`)))
   const env = {
     DSH_DESKTOP_RELEASES_DIR: '', DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: 'test', DSH_DESKTOP_TARGET_PLATFORM: target === 'win-x64' ? 'win32' : 'darwin',
@@ -195,7 +195,7 @@ it('retains and plans only the verified nightly AppImage for the selected clean 
   const origin = 'https://updates.example.com'
   const id = 'a'.repeat(32)
   const commit = 'b'.repeat(40)
-  const filename = 'deepseek-harness-1.0.0-linux-x86_64.AppImage'
+  const filename = 'dsh-desktop-1.0.0-linux-x86_64.AppImage'
   const env = {
     DSH_PACKAGING_CONFIG_DIR: config, DSH_PACKAGING_PRESET: 'test', DSH_DESKTOP_UPDATE_CHANNEL: 'nightly',
     DSH_DESKTOP_TARGET_PLATFORM: 'linux', DSH_DESKTOP_TARGET_ARCH: 'x64', PACKAGE_SOURCE_REF: 'master',
@@ -215,7 +215,7 @@ it('retains and plans only the verified nightly AppImage for the selected clean 
   const entry = { url: filename, size: payload.length, sha512: createHash('sha512').update(payload).digest('base64') }
   const yaml = (file = entry) => JSON.stringify({ version: record.version, files: [file], packages: { x64: { path: 'stale.7z' } } })
   await writeFile(join(artifacts, filename), payload)
-  await writeFile(join(artifacts, 'deepseek-harness-0.9.0-linux-x86_64.AppImage'), payload)
+  await writeFile(join(artifacts, 'dsh-desktop-0.9.0-linux-x86_64.AppImage'), payload)
   await writeFile(join(artifacts, 'stable-linux.yml'), yaml())
   const completionPath = join(artifacts, 'linux-x64-release.json')
   await writeFile(completionPath, JSON.stringify(record))

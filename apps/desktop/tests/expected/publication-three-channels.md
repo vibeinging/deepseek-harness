@@ -13,7 +13,7 @@
 | 更新灰度比例（develop） | 20% |
 | 更新灰度比例（nightly） | 20% |
 | 平台 | <code>mac-arm64</code> |
-| 下载地址预览 | <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-1.0.0-mac-arm64.dmg</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/deepseek-harness-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/deepseek-harness-1.0.0-mac-arm64.dmg</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-1.0.0-mac-arm64.dmg</a><br>发布后的目标地址，审批前不保证可下载。 |
+| 下载地址预览 | <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/dsh-desktop-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/dsh-desktop-1.0.0-mac-arm64.dmg</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/dsh-desktop-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/dsh-desktop-1.0.0-mac-arm64.dmg</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/dsh-desktop-1.0.0-mac-arm64.dmg">https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/dsh-desktop-1.0.0-mac-arm64.dmg</a><br>发布后的目标地址，审批前不保证可下载。 |
 | 升级 YAML | <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml">https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/develop-mac.yml">https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/develop-mac.yml</a><br><a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml">https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml</a><br>本次发布将更新此文件；审批前可能不存在或仍指向旧版本。 |
 | 打包来源 | <a href="https&#58;//github.com/owner/repo/actions/runs/11/attempts/1">查看打包运行 #11 · 第 1 次尝试</a><br>源码：<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>打包机器：<code>fixture-runner</code> |
 | 签名与公证 | DMG 校验通过<br>ZIP 内应用校验通过 |
@@ -38,18 +38,18 @@ COS 存储桶：<code>prod-1250000000</code>
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-1.0.0-mac-arm64.dmg">deepseek-harness-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-1.0.0-mac-arm64.zip">deepseek-harness-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-1.0.0-mac-arm64.zip.blockmap">deepseek-harness-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml">stable-mac.yml</a> | 282 字节 | <code>bb448c67a6e5c9840045500f0a551bf6394497c7e924c31f0debb789e8b5dcd2</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/deepseek-harness-1.0.0-mac-arm64.dmg">deepseek-harness-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/deepseek-harness-1.0.0-mac-arm64.zip">deepseek-harness-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/deepseek-harness-1.0.0-mac-arm64.zip.blockmap">deepseek-harness-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/develop-mac.yml">develop-mac.yml</a> | 283 字节 | <code>29314cc9813a543395bee880970432059e71e35e5a4d4ff1eb3f558063d6a378</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-1.0.0-mac-arm64.dmg">deepseek-harness-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-1.0.0-mac-arm64.zip">deepseek-harness-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-1.0.0-mac-arm64.zip.blockmap">deepseek-harness-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml">nightly-mac.yml</a> | 275 字节 | <code>f4128d0bac098b054851a4e75df7a790243aaa45005f2c1fc32306750a7e2ed1</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/dsh-desktop-1.0.0-mac-arm64.dmg">dsh-desktop-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/dsh-desktop-1.0.0-mac-arm64.zip">dsh-desktop-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/stable/dsh-desktop-1.0.0-mac-arm64.zip.blockmap">dsh-desktop-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml">stable-mac.yml</a> | 277 字节 | <code>c81e5ace39ebb3c62a6b55261a86c9c7e004befa765830e2df33198d053354f8</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/dsh-desktop-1.0.0-mac-arm64.dmg">dsh-desktop-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/dsh-desktop-1.0.0-mac-arm64.zip">dsh-desktop-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/develop/dsh-desktop-1.0.0-mac-arm64.zip.blockmap">dsh-desktop-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/develop-mac.yml">develop-mac.yml</a> | 278 字节 | <code>484172d8385b39324e8051a1d4e29115bfb97cf6e41f0b71ea52bdef69c718d6</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/dsh-desktop-1.0.0-mac-arm64.dmg">dsh-desktop-1.0.0-mac-arm64.dmg</a> | 11 字节 | <code>eac5da462cb16554774d722fa4093739ffc9ade2f4c6e8ee54041e71908f1408</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/dsh-desktop-1.0.0-mac-arm64.zip">dsh-desktop-1.0.0-mac-arm64.zip</a> | 17 字节 | <code>2a0b19afdfe6ba2d01a822bf194bf3a6e59fb0cf1dd907141a6f081a735bfd88</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/bin/mac-arm64/dsh-desktop-1.0.0-mac-arm64.zip.blockmap">dsh-desktop-1.0.0-mac-arm64.zip.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
+| <a href="https&#58;//download.deepseek.com/dsh-desk/feeds/mac-arm64/nightly-mac.yml">nightly-mac.yml</a> | 270 字节 | <code>146448189c39b73911bc31457c7eb15304e7fe758a1c44c9abef09632bd5a05c</code> |
 
 </details>
 

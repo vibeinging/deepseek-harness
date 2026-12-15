@@ -44,9 +44,14 @@ vi.mock('../scripts/prepare-primary-runtime.ts', () => ({
 }))
 
 const originalArgv = process.argv
+// DSH Desktop fork: prepare-runtime 仅在宿主与目标同为 darwin 时走系统 ditto 解压；
+// 测试把宿主桩成 linux，让解压统一经过本文件 mock 的 extract-zip 接缝（ditto 路径由
+// 真实 mac 构建覆盖）。
+const originalPlatform = process.platform
 beforeEach(() => {
   vi.resetModules()
   vi.clearAllMocks()
+  Object.defineProperty(process, 'platform', { value: 'linux' })
   state.root = mkdtempSync(join(tmpdir(), 'desktop-runtime-preparation-'))
   state.target = 'mac-arm64'
   state.pnpm = '11.7.0'
@@ -72,6 +77,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   process.argv = originalArgv
+  Object.defineProperty(process, 'platform', { value: originalPlatform })
   vi.unstubAllEnvs()
   await rm(state.root, { recursive: true, force: true, maxRetries: 20, retryDelay: 50 })
 })
