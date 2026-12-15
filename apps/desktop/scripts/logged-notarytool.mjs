@@ -9,16 +9,29 @@ import { packagingErrorDetails, packagingStep } from './packaging-step.mjs'
 
 const exec = promisify(execFile)
 const AUTH_FLAGS = new Set(['--apple-id', '--password', '--team-id', '--key', '--key-id', '--issuer', '--keychain', '--keychain-profile'])
+// DSH Desktop fork: 本机 TUN 类隧道在两条公证通道并发握手时，偶发掐断后到的 Apple TLS 连接
+// （NSURLErrorDomain -1200/-1005 等，实测 zip 通道成功而 dmg 通道连续两次被掐）。仅对这类
+// 网络瞬断做有限退避重试——握手期秒级失败，退避后兄弟连接早已建立；Apple 的业务性拒绝
+// （Invalid、Rejected 等带 JSON 输出的退出）不属瞬断，不重试。
+const TRANSIENT_NETWORK_FAILURE = /NSURLErrorDomain Code=-(?:1200|1005|1004|1001)/u
+const RETRY_DELAYS_MS = [45_000, 60_000]
 
 async function execute(args) {
-  try {
-    const { stdout } = await exec('/usr/bin/xcrun', ['notarytool', ...args], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
-    return stdout
-  } catch (error) {
-    // Apple can report rejection with a nonzero exit; electron-notarize needs its JSON ID to retrieve diagnostics.
-    if (args[0] === 'wait' && typeof error.code === 'number' && typeof error.stdout === 'string' && error.stdout.trim()) return error.stdout
-    throw new Error(`notarytool ${args[0]} failed (code: ${String(error.code ?? 'unknown')}, signal: ${String(error.signal ?? 'none')})\n`
-      + `stdout: ${error.stdout ?? ''}\nstderr: ${error.stderr ?? ''}`, { cause: error })
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const { stdout } = await exec('/usr/bin/xcrun', ['notarytool', ...args], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+      return stdout
+    } catch (error) {
+      // Apple can report rejection with a nonzero exit; electron-notarize needs its JSON ID to retrieve diagnostics.
+      if (args[0] === 'wait' && typeof error.code === 'number' && typeof error.stdout === 'string' && error.stdout.trim()) return error.stdout
+      const output = `${error.stderr ?? ''}${error.stdout ?? ''}`
+      if (attempt < RETRY_DELAYS_MS.length && TRANSIENT_NETWORK_FAILURE.test(output)) {
+        await new Promise(resolve => setTimeout(resolve, RETRY_DELAYS_MS[attempt]))
+        continue
+      }
+      throw new Error(`notarytool ${args[0]} failed (code: ${String(error.code ?? 'unknown')}, signal: ${String(error.signal ?? 'none')})\n`
+        + `stdout: ${error.stdout ?? ''}\nstderr: ${error.stderr ?? ''}`, { cause: error })
+    }
   }
 }
 
