@@ -58,8 +58,9 @@ gh release create v<v> --latest --title "DSH Desktop v<v>（…）" --notes-file
 ### 5. 网站同步
 
 版本叙事字符串、预装计数与钉版、社区卡墙（版本号）、FAQ（如涉及升级路径变化）。
-当前预装 10 = 6 社区 + 4 自研，权威清单 = `apps/desktop/src/project-manager.ts` 的
-`FORK_BUNDLE_VERSIONS`。
+当前预装 9 = 6 社区 + 3 自研（session-teams 已因上游原生 AgentTeam 退役），权威清单 =
+`apps/desktop/src/project-manager.ts` 的 `FORK_BUNDLE_VERSIONS`。上游 0.3.0 起预装还应
+关注官方内置项（如 Computer Use 已转内置）与预装清单的重叠。
 
 ### 6. 上游 rebase（跟随 0.2.2+ 线时）
 

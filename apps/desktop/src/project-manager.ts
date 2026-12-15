@@ -36,15 +36,15 @@ const DESKTOP_BUNDLES = [...WEB_PROFILE.bundles, DESKTOP_HOST_PACKAGE]
 // tarball 保持同步）。恢复流程（disableAllPlugins）回退官方 DESKTOP_BUNDLES 基线（web+host，
 // 0.3.0 起 host 包进入官方 profile 组合），保证最小可启动形态；dev 模式同样保持官方组合。
 export const FORK_BUNDLE_VERSIONS = {
-  'dsh-better-sidebar': '0.32.1',
-  'dshmarket': '1.73.20',
-  '@linxin666/dsh-client-ui-task-board': '0.4.19',
-  'ds-harness-remote': '0.6.5',
+  'dsh-better-sidebar': '0.35.1',
+  'dshmarket': '1.88.2',
+  '@linxin666/dsh-client-ui-task-board': '0.4.26',
+  'ds-harness-remote': '0.6.11',
   'dsh-multimedia-webui-input': '0.1.0',
   '@vibeinging/dsh-model-inheritance': '0.1.0',
   '@vibeinging/dsh-desktop-chrome': '0.1.0',
   '@vibeinging/dsh-desktop-shell': '0.1.4',
-  'dsh-context': '0.85.1',
+  'dsh-context': '0.95.3',
 } as const
 // 退役的 fork 预装项：每次引导从存量 profile 清单移除，避免残留无法解析的预装项。
 // - worktree 标签页：上游 0.2.2 起原生提供「变更请求与工作树」。
